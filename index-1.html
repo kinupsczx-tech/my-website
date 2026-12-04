@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff2a8">
+<title>BANANA FOR PARIA 🍌</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
+:root{--yellow:#ffd83d;--pale:#fff6c9;--ink:#382d16;--white:#fffdf2}
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:var(--pale);color:var(--ink);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(#e8b900 1px,transparent 1px);background-size:22px 22px}
+.wrap{width:min(720px,92%);margin:auto;min-height:100vh;display:flex;align-items:center;padding:28px 0;position:relative}
+.card{width:100%;background:var(--white);border:3px solid var(--ink);border-radius:30px;box-shadow:9px 9px 0 var(--ink);padding:clamp(22px,5vw,42px);text-align:center;position:relative}
+.page{display:none;animation:pop .35s ease}.page.active{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2rem,8vw,4rem);line-height:1.15;margin:8px 0 14px;font-weight:900}
+h2{font-size:clamp(1.45rem,5vw,2.2rem);margin:8px 0 16px}
+p{line-height:2;font-size:1.03rem}
+.small{font-size:.88rem;opacity:.75}
+.banana{font-size:clamp(5rem,20vw,9rem);line-height:1.2;filter:drop-shadow(4px 5px 0 #e6b400);animation:wobble 2.5s infinite ease-in-out}
+@keyframes wobble{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+button{font:inherit;font-weight:800;border:2px solid var(--ink);background:var(--yellow);color:var(--ink);padding:13px 24px;border-radius:16px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;margin:8px;transition:.15s}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+button.secondary{background:#fff}
+.pill{display:inline-block;background:#fff0a1;border:1.5px dashed #9b7610;border-radius:99px;padding:5px 13px;margin:4px;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.stat{background:#fff5c5;border:2px solid #e9c64a;border-radius:17px;padding:12px;font-weight:700}
+.note{background:#fff7d6;border-right:5px solid var(--yellow);border-radius:14px;padding:15px;text-align:right;line-height:2.15;white-space:pre-line}
+.options{display:grid;gap:10px;margin:18px auto;max-width:430px}
+.options button{width:100%;margin:0;background:#fff}
+.options button:hover{background:var(--yellow)}
+.progress{height:9px;background:#f1e7b9;border-radius:20px;overflow:hidden;margin-bottom:20px}
+.progress span{display:block;height:100%;width:0;background:var(--yellow);transition:.3s}
+.footer{margin-top:20px;font-size:.78rem;opacity:.55}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.card{border-radius:23px;box-shadow:6px 6px 0 var(--ink)}}
+</style>
+</head>
+<body>
+<div class="wrap"><main class="card">
+<div class="progress"><span id="bar"></span></div>
+
+<section class="page active" id="p0">
+<div class="pill">A VERY IMPORTANT BIRTHDAY SYSTEM</div>
+<div class="banana">🍌</div>
+<h1>BANANA<br>FOR PARIA</h1>
+<p>یک پرونده‌ی فوق‌محرمانه برای یک موجود کوتاه، دوست‌داشتنی و مشکوک باز شده...</p>
+<button onclick="go(1);play('entry')">ورود به پرونده ←</button>
+<div class="footer">banana corporation © probably</div>
+</section>
+
+<section class="page" id="p1">
+<div class="banana">🕵️‍♀️🍌</div>
+<h2>تأیید هویت</h2>
+<p>آیا شما همان پریای معروف، ملقب به «کوتاه کوچولو» هستید؟</p>
+<div class="options">
+<button onclick="go(2)">بله، خودِ خودمم 😎</button>
+<button onclick="go(2)">خیر، من یک موزم 🍌</button>
+</div>
+</section>
+
+<section class="page" id="p2">
+<div class="banana">📋</div>
+<h2>گزارش رسمی از سوژه</h2>
+<div class="grid">
+<div class="stat">میزان دلقک‌بازی<br>۱۰۰۰٪ 🤡</div>
+<div class="stat">میزان دوست‌داشتنی‌بودن<br>غیرقانونی 💛</div>
+<div class="stat">قدرت ایجاد خنده<br>بالااا 😂</div>
+<div class="stat">میزان قابل‌تحمل‌بودن<br>در دست بررسی 🧐</div>
+</div>
+<p>نتیجه: این موجود باید تحت مراقبت دائمیِ رفیقش باقی بماند.</p>
+<button onclick="go(3)">ادامه پرونده ←</button>
+</section>
+
+<section class="page" id="p3">
+<div class="banana">🗂️💛</div>
+<h2>بایگانی خاطرات</h2>
+<p>یه عالمه حرف، خنده و خاطره بین ما جمع شده؛ حتی اگه فاصله‌مون مجازی باشه، بعضی آدما از خیلی نزدیک‌ترها نزدیک‌ترن.</p>
+<div class="note">این قسمت مخصوص خاطره‌هاییه که فقط خودمون معنی‌شونو می‌فهمیم.
+هر وقت این صفحه رو دیدی، یادت باشه یه نفر اون‌طرف صفحه هست که از آشنایی باهات خوشحاله. 💛</div>
+<button onclick="go(4)">بریم سراغ آزمون؟ ←</button>
+</section>
+
+<section class="page" id="p4">
+<div class="banana">🧠🍌</div>
+<h2>آزمون تخصصی موزشناسی</h2>
+<p id="question">پریا در یک روز عادی بیشتر شبیه کدام گزینه است؟</p>
+<div class="options" id="answers">
+<button onclick="answer()">یک دلقک با مدرک معتبر 🤡</button>
+<button onclick="answer()">یک فرشته‌ی کاملاً بی‌گناه 😇</button>
+<button onclick="answer()">موزی که زیادی حرف می‌زند 🍌</button>
+</div>
+<p id="quizResult" class="small"></p>
+<button id="nextQuiz" style="display:none" onclick="go(5)">دریافت حکم نهایی ←</button>
+</section>
+
+<section class="page" id="p5">
+<div class="banana">🎂🍌</div>
+<h2>حکم نهایی صادر شد!</h2>
+<p>متهم به شدت دوست‌داشتنی است و محکوم می‌شود یک سال دیگر هم بدرخشد، بخندد و همین‌قدر خودش باشد. 💛</p>
+<div class="note">امروز که تولدته اصلاً نمی‌دونم با چی شروع کنم و چی بگم. ما دقیقاً یه سال و چند ماهه که دوستیم. نمی‌خوام خیلی ازت تعریف کنم پرو شی، ولی توی این مدت با اینکه رفاقتمون مجازی بود، بهترین رفیقم بودی؛ جوری که همه در موردت فهمیدن و همه می‌دونن! 😂
+
+خیلی خوشحالم که باهات دوست شدم و باهات آشنا شدممم. امروز هم یه فرشته‌خانوم کوچولوی ناز و دلقک به دنیا اومده تا من تنها نباشم!
+
+امیدوارم سال جدید زندگیت پر از اتفاقای قشنگ، خنده‌های بلند و آرزوهای برآورده‌شده باشه. همیشه همین‌قدر خودت و دوست‌داشتنی بمونی.
+
+تولدت مبارک دلبرررررررررررررر، کوتاه بی‌خرد منننن! 💛🎂🍌</div>
+<button onclick="go(6);play('birthday')">پخش آهنگ تولد 🎵</button>
+</section>
+
+<section class="page" id="p6">
+<div class="banana">🎉🍌🎉</div>
+<div class="pill">MISSION COMPLETED</div>
+<h1>HAPPY<br>BIRTHDAY!</h1>
+<h2>تولدت مبارک پریااااا 💛</h2>
+<p>پایان پرونده. شروع یک سال قشنگ‌تر!</p>
+<p>با امضای: رفیق موزیِ تو 🍌</p>
+<button class="secondary" onclick="go(0)">از اول ببینیم؟</button>
+</section>
+</main></div>
+<audio id="entryAudio" src="media/entry.mp3" preload="none"></audio>
+<audio id="birthdayAudio" src="media/birthday.mp3" preload="none"></audio>
+<script>
+let current=0;
+function go(n){
+ document.getElementById('p'+current).classList.remove('active');
+ current=n; document.getElementById('p'+current).classList.add('active');
+ document.getElementById('bar').style.width=(n/6*100)+'%';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function play(which){
+ const a=document.getElementById(which==='entry'?'entryAudio':'birthdayAudio');
+ if(a){a.currentTime=0;a.play().catch(()=>{});}
+}
+function answer(){
+ document.getElementById('answers').style.display='none';
+ document.getElementById('quizResult').textContent='پاسخ ثبت شد. طبق بررسی‌های علمی، هر سه گزینه صحیح‌اند. 😂';
+ document.getElementById('nextQuiz').style.display='inline-block';
+}
+</script>
+</body>
+</html>
