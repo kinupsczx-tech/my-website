@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff4b8">
+<title>BANANA FOR PARIA 🍌</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--yellow:#ffd83d;--yellow2:#fff0a6;--ink:#26251f;--cream:#fffdf2;--white:#fff;--line:#eadb9b;--muted:#77715b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 15% 10%,#fff8d8,transparent 35%),linear-gradient(135deg,#fffdf4,#fff2b6);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.shell{width:min(760px,92vw);margin:0 auto;padding:22px 0 42px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;color:#7a6a22;font-size:12px;font-weight:800;letter-spacing:1px}
+.pill{background:#fff9dd;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.card{background:rgba(255,255,255,.9);border:1px solid #f0df9b;border-radius:26px;padding:clamp(22px,5vw,42px);box-shadow:0 16px 45px #8a72151a}
+.screen{display:none;animation:in .35s ease}.screen.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kicker{font-size:11px;font-weight:900;letter-spacing:2px;color:#9b8016}
+h1{font-size:clamp(30px,8vw,54px);line-height:1.2;margin:12px 0}
+h2{font-size:clamp(23px,6vw,34px);margin:8px 0 16px}
+p{line-height:2;color:#5e5948}
+.hero-banana{font-size:clamp(78px,20vw,132px);text-align:center;filter:drop-shadow(0 10px 4px #c79d2440);margin:5px 0 14px}
+.center{text-align:center}
+.btn{border:0;border-radius:15px;padding:13px 22px;background:var(--yellow);font-weight:900;color:#28251a;box-shadow:0 5px 0 #d9ae1d;transition:.15s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d9ae1d}
+.btn.secondary{background:#fff;border:1px solid var(--line);box-shadow:none}
+.btn.dark{background:#29271f;color:#fff;box-shadow:0 5px 0 #111}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.small{font-size:12px;color:var(--muted)}
+.prompt{font-size:clamp(20px,5vw,27px);font-weight:900;line-height:1.8}
+.stat{margin:17px 0}.stat-head{display:flex;justify-content:space-between;font-weight:800;font-size:14px}
+.track{height:13px;background:#f4edcf;border-radius:99px;overflow:hidden;margin-top:7px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#ffdf52,#f5b900);border-radius:99px;transition:width 1.1s ease}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:20px}
+.tile{border:1px solid var(--line);border-radius:18px;padding:15px;background:#fffdf6;text-align:center;min-height:125px}
+.tile .emoji{font-size:35px}.tile b{display:block;margin:7px 0}
+.field{display:block;margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fffdf7}
+.field label{display:block;font-weight:800;margin-bottom:8px}
+input[type=file]{width:100%;font-size:13px}
+input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px;background:white}
+textarea{min-height:130px;resize:vertical;line-height:2}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.photo{aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#fff4c4;border:1px dashed #d8bd56;display:grid;place-items:center;color:#8b762b;text-align:center;padding:8px}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo span{font-size:12px}
+.notice{background:#fff8d9;border:1px solid #f0df9b;border-radius:15px;padding:12px;font-size:12px;line-height:1.9;color:#6c5a1a}
+.hidden{display:none!important}
+.footer{text-align:center;color:#9b8b51;font-size:11px;margin-top:18px}
+.progress{height:5px;background:#f2e8bc;border-radius:99px;overflow:hidden;margin-bottom:20px}
+.progress>i{display:block;height:100%;background:#e8b900;width:0;transition:.3s}
+@media(min-width:600px){.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top"><span>BANANA.EXE</span><span class="pill" id="status">SYSTEM READY</span></div>
+  <div class="progress"><i id="progress"></i></div>
+
+  <section class="screen active" id="s0">
+    <div class="card center">
+      <div class="kicker">A VERY IMPORTANT BIRTHDAY SYSTEM</div>
+      <div class="hero-banana">🍌</div>
+      <h1>BANANA<br>FOR PARIA</h1>
+      <p>یک پرونده‌ی فوق‌محرمانه در حال بارگذاری است…<br>لطفاً موز خود را آماده نگه دارید.</p>
+      <div class="actions"><button class="btn" onclick="startExperience()">ورود به سیستم ←</button></div>
+      <p class="small">برای تجربه‌ی کامل، صدا را روشن کن.</p>
+    </div>
+  </section>
+
+  <section class="screen" id="s1">
+    <div class="card center">
+      <div class="kicker">IDENTITY CHECK / 001</div>
+      <div class="hero-banana">🕵️‍♀️</div>
+      <div class="prompt">آیا شما همان پریای معروف ملقب به کوتاه کوچولو هستید؟</div>
+      <div class="actions">
+        <button class="btn" onclick="go(2)">بله، خودمم</button>
+        <button class="btn secondary" onclick="nope()">نه</button>
+      </div>
+      <p id="noMsg" class="small"></p>
+    </div>
+  </section>
+
+  <section class="screen" id="s2">
+    <div class="card">
+      <div class="kicker">CONFIDENTIAL FILE / 002</div>
+      <h2 class="center">پرونده‌ی سوژه: <span style="color:#c59b00">PARIA</span></h2>
+      <p class="center">نتایج بررسی‌های کاملاً علمی و صددرصد الکی:</p>
+      <div id="stats">
+        <div class="stat"><div class="stat-head"><span>خوشگلی</span><b>۱۰۰٪</b></div><div class="track"><div class="fill" data-w="100"></div></div></div>
+        <div class="stat"><div class="stat-head"><span>خوش‌صدایی</span><b>۱۰۰٪</b></div><div class="track"><div class="fill" data-w="100"></div></div></div>
+        <div class="stat"><div class="stat-head"><span>دلقک بودن</span><b>۹۸٪</b></div><div class="track"><div class="fill" data-w="98"></div></div></div>
+        <div class="stat"><div class="stat-head"><span>فراموش‌کاری</span><b>۹۹۹٪</b></div><div class="track"><div class="fill" data-w="100"></div></div></div>
+        <div class="stat"><div class="stat-head"><span>شباهت به Mia Plays</span><b>۱۰۰٪</b></div><div class="track"><div class="fill" data-w="100"></div></div></div>
+        <div class="stat"><div class="stat-head"><span>حوصله برای درس</span><b>۰٪</b></div><div class="track"><div class="fill" data-w="0"></div></div></div>
+      </div>
+      <div class="notice center">نتیجه: سوژه به‌شدت کمیاب است. لطفاً با احتیاط و مقدار زیادی موز نگهداری شود.</div>
+      <div class="actions"><button class="btn" onclick="go(3)">ادامه به آرشیو ←</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s3">
+    <div class="card">
+      <div class="kicker">MEMORY ARCHIVE / 003</div>
+      <h2>آرشیو خاطرات و خرابکاری‌ها</h2>
+      <p>پرونده‌ها را باز کن. برای اضافه‌کردن عکس‌های واقعی خودتان، اول بخش مدیریت رسانه را کامل کن.</p>
+      <div class="grid">
+        <div class="tile"><div class="emoji">📁</div><b>US & THE CHAOS</b><span class="small">عکس‌های دونفره</span></div>
+        <div class="tile"><div class="emoji">📁</div><b>PARIA CORE</b><span class="small">عکس‌های پریا</span></div>
+        <div class="tile"><div class="emoji">📁</div><b>MEME DATABASE</b><span class="small">میم‌ها و لحظه‌ها</span></div>
+      </div>
+      <div class="actions"><button class="btn" onclick="go(4)">باز کردن آزمون موزی ←</button><button class="btn secondary" onclick="go(5)">مدیریت عکس و آهنگ</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s4">
+    <div class="card center">
+      <div class="kicker">BANANA PSYCHOLOGY TEST / 004</div>
+      <div class="hero-banana">🍌❓</div>
+      <h2>یک سؤال بسیار حیاتی</h2>
+      <p class="prompt">اگر یک موز با اعتمادبه‌نفس وارد اتاق شود، چه کار می‌کنی؟</p>
+      <div class="actions" style="flex-direction:column">
+        <button class="btn secondary" onclick="bananaAnswer(this)">بهش احترام می‌ذارم؛ رئیس جدیده.</button>
+        <button class="btn secondary" onclick="bananaAnswer(this)">ازش می‌پرسم چرا زرده.</button>
+        <button class="btn secondary" onclick="bananaAnswer(this)">باهاش رفیق می‌شم.</button>
+      </div>
+      <p id="bananaResult" class="small"></p>
+      <div class="actions"><button class="btn" onclick="go(5)">رفتن به تنظیمات نهایی ←</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s5">
+    <div class="card">
+      <div class="kicker">MEDIA CONTROL ROOM / 005</div>
+      <h2>عکس‌ها و آهنگ‌ها را اینجا اضافه کن</h2>
+      <div class="notice">فایل‌ها از گالری/مدیریت فایل انتخاب می‌شوند و در همین مرورگر ذخیره می‌مانند. لازم نیست عکس‌ها را ZIP کنی یا داخل پوشه‌ی Acode کپی کنی.</div>
+      <div class="field"><label>عکس‌های خاطرات (حداکثر ۹ عکس)</label><input id="photos" type="file" accept="image/*" multiple><div class="photo-grid" id="photoPreview"></div></div>
+      <div class="field"><label>آهنگ اول — ورود به سایت</label><input id="audio1" type="file" accept="audio/*,video/mp4"></div>
+      <div class="field"><label>آهنگ دوم — صفحه‌ی تبریک تولد</label><input id="audio2" type="file" accept="audio/*,video/mp4"></div>
+      <div class="field"><label>پیام تولدت (متنت را اینجا بنویس)</label><textarea id="birthdayText" placeholder="پیام مخصوص پریا را اینجا بنویس…"></textarea></div>
+      <div class="actions"><button class="btn" onclick="saveMedia()">ذخیره‌ی انتخاب‌ها</button><button class="btn secondary" onclick="go(6)">دیدن صفحه‌ی تولد ←</button></div>
+      <p id="saveMsg" class="small center"></p>
+    </div>
+  </section>
+
+  <section class="screen" id="s6">
+    <div class="card center">
+      <div class="kicker">FINAL UNLOCK / HAPPY BIRTHDAY</div>
+      <div class="hero-banana">🎂🍌</div>
+      <h1>HAPPY<br>BIRTHDAY, PARIA!</h1>
+      <p>امروز روزیه که جهان یکی از عجیب‌ترین و دوست‌داشتنی‌ترین آدم‌هاشو تحویل گرفت.</p>
+      <div id="finalPhotos" class="photo-grid"></div>
+      <div class="field" style="text-align:right"><label>پیام اختصاصی</label><div id="finalText" style="white-space:pre-wrap;line-height:2;color:#5e5948">پیام تولدت را در بخش مدیریت رسانه بنویس و ذخیره کن.</div></div>
+      <div class="actions"><button class="btn" onclick="playBirthday()">پخش آهنگ تولد ▶</button><button class="btn secondary" onclick="go(5)">ویرایش عکس‌ها و پیام</button><button class="btn secondary" onclick="go(0)">شروع دوباره ↻</button></div>
+      <p class="small">ساخته‌شده با موز، آشوب و کمی عشق به دوستی 🍌</p>
+    </div>
+  </section>
+  <div class="footer">BANANA FOR PARIA • PRIVATE BIRTHDAY ARCHIVE</div>
+</div>
+
+<script>
+const DB='bananaPariaDB', STORE='media';
+let db, currentAudio=null, photoUrls=[];
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE);req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
+function put(key,value){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function get(key){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE);const r=tx.objectStore(STORE).get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function go(n){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');document.getElementById('progress').style.width=(n/6*100)+'%';if(n===2)setTimeout(()=>document.querySelectorAll('.fill').forEach(x=>x.style.width=x.dataset.w+'%'),100);if(n===6)await renderFinal();window.scrollTo({top:0,behavior:'smooth'})}
+function nope(){document.getElementById('noMsg').textContent='پاسخ نامعتبر است؛ قدِ کاربر با این گزینه هم‌خوانی ندارد. لطفاً دوباره تلاش کن. 😭'}
+async function startExperience(){await playAudio('audio1');go(1)}
+function bananaAnswer(btn){document.getElementById('bananaResult').textContent='پاسخ ثبت شد. شما از نظر علمی ۱۰۰٪ عضو انجمن مخفی موزها هستید. 🍌'}
+async function playAudio(key){try{const blob=await get(key);if(!blob){alert('هنوز آهنگ این بخش را در «مدیریت عکس و آهنگ» انتخاب نکرده‌ای.');return}if(currentAudio){currentAudio.pause();currentAudio=null}const url=URL.createObjectURL(blob);currentAudio=new Audio(url);currentAudio.play().catch(()=>{});}catch(e){console.log(e)}}
+function playBirthday(){playAudio('audio2')}
+async function saveMedia(){
+ try{
+  await openDB();
+  const pics=[...document.getElementById('photos').files].slice(0,9);
+  if(pics.length)await put('photos',pics);
+  const a1=document.getElementById('audio1').files[0],a2=document.getElementById('audio2').files[0];
+  if(a1)await put('audio1',a1);if(a2)await put('audio2',a2);
+  const msg=document.getElementById('birthdayText').value;
+  await put('birthdayText',msg);
+  document.getElementById('saveMsg').textContent='ذخیره شد! حالا می‌تونی صفحه‌ی تولد رو ببینی. 💛';
+  await renderPhotoPreview();
+ }catch(e){document.getElementById('saveMsg').textContent='ذخیره انجام نشد؛ دوباره امتحان کن.';console.error(e)}
+}
+async function renderPhotoPreview(){
+ const wrap=document.getElementById('photoPreview');wrap.innerHTML='';
+ const pics=await get('photos')||[];
+ pics.forEach((f,i)=>{const d=document.createElement('div');d.className='photo';const im=document.createElement('img');im.src=URL.createObjectURL(f);d.appendChild(im);wrap.appendChild(d)});
+}
+async function renderFinal(){
+ await openDB();
+ const pics=await get('photos')||[],wrap=document.getElementById('finalPhotos');wrap.innerHTML='';
+ pics.forEach(f=>{const d=document.createElement('div');d.className='photo';const im=document.createElement('img');im.src=URL.createObjectURL(f);d.appendChild(im);wrap.appendChild(d)});
+ document.getElementById('finalText').textContent=(await get('birthdayText'))||'پیام تولدت را در بخش مدیریت رسانه بنویس و ذخیره کن.';
+}
+document.getElementById('photos').addEventListener('change',renderPhotoPreview);
+(async()=>{try{await openDB();const msg=await get('birthdayText');if(msg)document.getElementById('birthdayText').value=msg;await renderPhotoPreview()}catch(e){console.log(e)}})();
+</script>
+</body>
+</html>
